@@ -108,7 +108,7 @@ ${contactData.message || '未提供'}
       to: 'klife.ca@gmail.com', // 指定的接收邮箱
       from: {
         email: 'klife.ca@gmail.com', // 使用接收者的邮箱作为发送者（需要在SendGrid中验证）
-        name: 'EVOCO 网站通知'
+        name: 'EVOCO Website Notification'
       },
       subject: `新的网站咨询请求: ${contactData.company}`,
       text: textContent,
