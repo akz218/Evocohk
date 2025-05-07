@@ -44,8 +44,6 @@ const Header: React.FC = () => {
         </Link>
         
         <div className="flex items-center">
-          <LanguageSwitcher className="mr-4" />
-          
           <nav className="hidden md:flex space-x-6 font-medium">
             {navLinks.map((link) => (
               <a 
@@ -65,6 +63,7 @@ const Header: React.FC = () => {
             >
               {t("inquiry")}
             </a>
+            <LanguageSwitcher className="ml-4" />
             <Button
               variant="ghost"
               size="icon"

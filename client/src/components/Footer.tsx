@@ -26,18 +26,18 @@ const Footer: React.FC = () => {
     },
     { 
       icon: "ri-mail-line",
-      label: "info@evoco.hk",
-      href: "mailto:info@evoco.hk",
+      label: t("emailValue"),
+      href: `mailto:${t("emailValue")}`,
     },
     { 
       icon: "ri-phone-line",
-      label: "+852 1234 5678",
-      href: "tel:+85212345678",
+      label: t("phoneValue"),
+      href: `tel:${t("phoneValue").replace(/\s+/g, '')}`,
     },
     { 
       icon: "ri-whatsapp-line",
-      label: "+852 1234 5678",
-      href: "https://wa.me/85212345678",
+      label: t("phoneValue"),
+      href: `https://wa.me/${t("phoneValue").replace(/\+|\s+/g, '')}`,
     },
   ];
 
