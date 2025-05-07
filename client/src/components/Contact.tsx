@@ -64,11 +64,18 @@ const Contact: React.FC = () => {
     try {
       await apiRequest('POST', '/api/contact', values);
       
+      // 获取服务名称的本地化显示
+      const getServiceLabel = (serviceValue: string) => {
+        const service = serviceOptions.find(opt => opt.value === serviceValue);
+        return service ? service.label : serviceValue;
+      };
+      
       toast({
-        title: language === "en" ? "Success!" : "成功！",
+        title: language === "en" ? "Form Submitted Successfully!" : "表單提交成功！",
         description: language === "en" 
-          ? "Your inquiry has been submitted. We will contact you shortly." 
-          : "您的查詢已提交。我們將盡快與您聯繫。",
+          ? `Thank you ${values.name}! Your inquiry about "${getServiceLabel(values.service)}" has been received. We'll contact you via ${values.email} soon.` 
+          : `感謝 ${values.name}！您關於"${getServiceLabel(values.service)}"的諮詢已收到。我們會通過 ${values.email} 盡快與您聯繫。`,
+        duration: 6000, // 显示时间更长，让用户有足够时间阅读
       });
       
       form.reset();

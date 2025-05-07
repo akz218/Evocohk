@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { contactInsertSchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
+import { sendContactFormEmail } from "./email-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // API routes prefix
@@ -20,6 +21,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ...validatedData,
         createdAt: new Date()
       });
+      
+      // 发送电子邮件通知
+      try {
+        await sendContactFormEmail(validatedData);
+        console.log('Email notification sent successfully');
+      } catch (emailError) {
+        console.error('Failed to send email notification:', emailError);
+        // 即使邮件发送失败，我们仍然继续处理表单提交
+        // 只记录错误但不影响API响应
+      }
       
       return res.status(201).json({
         success: true,
