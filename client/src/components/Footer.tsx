@@ -36,8 +36,8 @@ const Footer: React.FC = () => {
     },
     { 
       icon: "ri-whatsapp-line",
-      label: t("phoneValue"),
-      href: `https://wa.me/${t("phoneValue").replace(/\+|\s+/g, '')}`,
+      label: "+852 5987 3760",
+      href: "https://wa.me/85259873760",
     },
   ];
 

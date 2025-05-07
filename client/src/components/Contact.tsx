@@ -107,29 +107,29 @@ const Contact: React.FC = () => {
     { 
       icon: "ri-mail-line",
       title: t("emailLabel"),
-      content: "info@evoco.hk",
+      content: t("emailValue"),
       isLink: true,
-      href: "mailto:info@evoco.hk"
+      href: `mailto:${t("emailValue")}`
     },
     { 
       icon: "ri-phone-line",
       title: t("phoneLabel"),
-      content: "+852 1234 5678",
+      content: t("phoneValue"),
       isLink: true,
-      href: "tel:+85212345678"
+      href: `tel:${t("phoneValue").replace(/\s+/g, '')}`
     },
     { 
       icon: "ri-whatsapp-line",
       title: "WhatsApp",
-      content: "+852 1234 5678",
+      content: "+852 5987 3760",
       isLink: true,
-      href: "https://wa.me/85212345678"
+      href: "https://wa.me/85259873760"
     },
   ];
 
   const businessHours = [
-    { day: t("mondayToFriday"), hours: "09:00 - 18:00" },
-    { day: t("saturday"), hours: "10:00 - 15:00" },
+    { day: t("mondayToFriday"), hours: "9:00am - 6:00pm" },
+    { day: t("saturday"), hours: "9:00am - 1:00pm" },
     { day: t("sunday"), hours: t("closed") },
   ];
 
@@ -302,7 +302,7 @@ const Contact: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-semibold text-lg mb-1">{item.title}</h4>
-                          {item.isLink ? (
+                          {item.isLink && item.href ? (
                             <a 
                               href={item.href} 
                               className="text-primary-light hover:text-primary transition-colors"
