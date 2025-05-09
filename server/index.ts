@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { emailService } from "./nodemailer-service";
 
 const app = express();
 app.use(express.json());
@@ -37,6 +38,28 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // 配置邮件服务（如果环境变量存在）
+  if (process.env.EMAIL_HOST && process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+    // 使用SMTP服务
+    emailService.configureWithSMTP(
+      process.env.EMAIL_HOST,
+      parseInt(process.env.EMAIL_PORT || '587'),
+      process.env.EMAIL_SECURE === 'true',
+      process.env.EMAIL_USER,
+      process.env.EMAIL_PASSWORD
+    );
+    log('Email service configured');
+  } else if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+    // 使用Gmail
+    emailService.configureWithGmail(
+      process.env.EMAIL_USER,
+      process.env.EMAIL_PASSWORD
+    );
+    log('Email service configured with Gmail');
+  } else {
+    log('Email service not configured. Set EMAIL_USER and EMAIL_PASSWORD environment variables');
+  }
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

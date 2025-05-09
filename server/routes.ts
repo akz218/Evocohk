@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { contactInsertSchema } from "@shared/schema";
 import { ZodError } from "zod";
 import { fromZodError } from "zod-validation-error";
-import { sendContactFormEmail } from "./email-service";
+import { emailService } from "./nodemailer-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // API routes prefix
@@ -24,7 +24,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // 发送电子邮件通知
       try {
-        await sendContactFormEmail(validatedData);
+        await emailService.sendContactForm(validatedData);
         console.log('Email notification sent successfully');
       } catch (emailError) {
         console.error('Failed to send email notification:', emailError);
