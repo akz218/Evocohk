@@ -1,21 +1,71 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Hero: React.FC = () => {
   const { t } = useLanguage();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  // IT/科技主题的背景图片
+  const backgrounds = [
+    {
+      url: "https://images.unsplash.com/photo-1581472723648-909f4851d4ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Digital transformation concept with server room"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Technology and cloud computing"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Digital business solutions"
+    }
+  ];
+  
+  // 自动轮播效果
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % backgrounds.length);
+    }, 5000); // 每5秒切换一次幻灯片
+    
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex items-center pt-16" 
-      style={{
-        backgroundImage: "url('https://images.unsplash.com/photo-1536599018102-9f803c140fc1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80')",
-        backgroundSize: "cover",
-        backgroundPosition: "center"
-      }}
+      className="relative min-h-screen flex items-center pt-16 overflow-hidden" 
     >
-      <div className="absolute inset-0 bg-primary bg-opacity-70"></div>
+      {/* 背景图片轮播 */}
+      <AnimatePresence>
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.0 }}
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url('${backgrounds[currentSlide].url}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            zIndex: 1
+          }}
+        />
+      </AnimatePresence>
+      
+      {/* 深色覆盖层带渐变 */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary/80 z-[2]"></div>
+      
+      {/* 网格效果覆盖层 */}
+      <div 
+        className="absolute inset-0 z-[3] opacity-20" 
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20v20H0V0zm10 10h10v10H10V10zM0 10h10v10H0V10z' fill='%23FFFFFF' fill-opacity='0.2'/%3E%3C/svg%3E")`,
+          backgroundSize: "30px 30px"
+        }}
+      ></div>
       <div className="container mx-auto py-16 relative z-10">
         <div className="max-w-3xl">
           <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-poppins">
