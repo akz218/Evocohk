@@ -10,16 +10,20 @@ const Hero: React.FC = () => {
   // IT/科技主题的背景图片
   const backgrounds = [
     {
-      url: "https://images.unsplash.com/photo-1581472723648-909f4851d4ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      alt: "Digital transformation concept with server room"
+      url: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Digital business workspace with laptop and analytics"
     },
     {
-      url: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      alt: "Technology and cloud computing"
+      url: "https://images.unsplash.com/photo-1562408590-e32931084e23?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Server room and network infrastructure"
     },
     {
-      url: "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
-      alt: "Digital business solutions"
+      url: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Digital transformation and modern technology"
+    },
+    {
+      url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80",
+      alt: "Modern coding and software development"
     }
   ];
   
@@ -66,6 +70,39 @@ const Hero: React.FC = () => {
           backgroundSize: "30px 30px"
         }}
       ></div>
+      
+      {/* 浮动科技元素 - 代码和数字 */}
+      <div className="absolute inset-0 z-[4] overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] right-[10%] text-white opacity-10 text-8xl font-mono">
+          <motion.div
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 0.1 }}
+            transition={{ duration: 2, delay: 0.5 }}
+          >
+            01001
+          </motion.div>
+        </div>
+        
+        <div className="absolute bottom-[30%] left-[15%] text-white opacity-10 text-7xl font-mono">
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 0.1 }}
+            transition={{ duration: 2, delay: 1 }}
+          >
+            function()
+          </motion.div>
+        </div>
+        
+        <div className="absolute top-[40%] left-[25%] text-white opacity-5 text-6xl">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.05 }}
+            transition={{ duration: 2, delay: 1.5 }}
+          >
+            &lt;/&gt;
+          </motion.div>
+        </div>
+      </div>
       <div className="container mx-auto py-16 relative z-10">
         <div className="max-w-3xl">
           <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-poppins">
