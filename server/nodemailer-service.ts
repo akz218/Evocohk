@@ -73,8 +73,34 @@ export class EmailService {
   // 发送联系表单邮件
   public async sendContactForm(contactData: ContactInsert): Promise<boolean> {
     if (!this.isConfigured) {
-      console.error('Email service not configured');
-      return false;
+      console.error('Email service not configured - email notification will not be sent');
+      
+      // 进行额外检查，如果邮件服务未配置但环境变量存在，则尝试配置
+      if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+        if (process.env.EMAIL_HOST) {
+          // 使用自定义SMTP
+          this.configureWithSMTP(
+            process.env.EMAIL_HOST,
+            parseInt(process.env.EMAIL_PORT || '587'),
+            process.env.EMAIL_SECURE === 'true',
+            process.env.EMAIL_USER,
+            process.env.EMAIL_PASSWORD
+          );
+        } else {
+          // 默认使用Gmail
+          this.configureWithGmail(
+            process.env.EMAIL_USER,
+            process.env.EMAIL_PASSWORD
+          );
+        }
+        
+        // 再次检查配置是否成功
+        if (!this.isConfigured) {
+          return false; // 如果仍未配置成功，则返回
+        }
+      } else {
+        return false; // 如果没有必要的凭据，则返回
+      }
     }
 
     // 创建服务名称映射
