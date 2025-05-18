@@ -126,7 +126,7 @@ const Hero: React.FC = () => {
               className="flex items-center justify-center bg-[#25D366] text-white hover:bg-[#128C7E] transition-colors px-8 py-6 rounded-md font-semibold text-lg"
               asChild
             >
-              <a href="https://wa.me/85212345678" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/85259873760" target="_blank" rel="noopener noreferrer">
                 <i className="ri-whatsapp-line mr-2"></i> {t("whatsappUs")}
               </a>
             </Button>
