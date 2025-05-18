@@ -5,7 +5,7 @@ const WhatsAppButton: React.FC = () => {
   return (
     <AnimatePresence>
       <motion.a
-        href="https://wa.me/85212345678"
+        href="https://wa.me/85259873760"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 bg-[#25D366] text-white rounded-full p-4 shadow-lg hover:bg-[#128C7E] transition-colors z-50"
