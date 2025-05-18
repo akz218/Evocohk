@@ -103,97 +103,46 @@ export class EmailService {
       }
     }
 
-    // 创建服务名称映射
+    // 创建服务名称英文映射
     const serviceMap: Record<string, string> = {
-      'digital-transformation': '小企业数字化转型顧問服务 / Digital Transformation Consulting',
-      'website-branding': '网站建设及品牌形象设计 / Website Construction and Brand Image Design',
-      'automation': '自动化工具导入 / Automation Tool Implementation',
-      'cloud': '云端工作环境建设 / Cloud Work Environment Setup',
-      'it-support': 'IT 支援与网络架构设计 / IT Support and Network Architecture',
-      'security': '资讯安全与合规方案 / Information Security and Compliance',
-      'other': '其他服务 / Other Services'
+      'digital-transformation': 'Digital Transformation Consulting',
+      'website-branding': 'Website Construction and Brand Image Design',
+      'automation': 'Automation Tool Implementation',
+      'cloud': 'Cloud Work Environment Setup',
+      'it-support': 'IT Support and Network Architecture',
+      'security': 'Security and Compliance Services',
+      'other': 'Other Services'
     };
 
-    // 构建HTML邮件内容
-    const htmlContent = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eaeaea; border-radius: 5px;">
-        <div style="background-color: #152D4A; color: white; padding: 15px; border-radius: 5px 5px 0 0;">
-          <h2 style="margin: 0; font-size: 22px;">EVOCO 网站联系表单提交</h2>
-        </div>
-        
-        <div style="padding: 20px;">
-          <p style="color: #666; margin-bottom: 20px;">有新的客户通过网站联系表单提交了咨询请求，详情如下：</p>
-          
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold; width: 30%;">提交时间</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${new Date().toLocaleString('zh-HK')}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">姓名</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${contactData.name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">公司名称</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${contactData.company}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">电子邮件</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">
-                <a href="mailto:${contactData.email}" style="color: #1a73e8;">${contactData.email}</a>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">电话号码</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${contactData.phone || '未提供'}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">需要的服务</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${serviceMap[contactData.service] || contactData.service}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">详细需求</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; white-space: pre-line;">${contactData.message || '未提供'}</td>
-            </tr>
-          </table>
-          
-          <div style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px;">
-            <p style="margin: 0; color: #666; font-size: 14px;">您可以直接回复此邮件联系客户</p>
-          </div>
-        </div>
-        
-        <div style="text-align: center; padding: 15px; background-color: #f5f5f5; border-radius: 0 0 5px 5px; font-size: 12px; color: #666;">
-          <p>这是一封自动发送的邮件，来自EVOCO网站联系表单系统</p>
-        </div>
-      </div>
-    `;
-
-    // 纯文本内容（备用）
+    // 英文纯文本邮件内容
     const textContent = `
-EVOCO 网站联系表单提交
+EVOCO Website Contact Form Submission
 
-提交时间: ${new Date().toLocaleString('zh-HK')}
-姓名: ${contactData.name}
-公司名称: ${contactData.company}
-电子邮件: ${contactData.email}
-电话号码: ${contactData.phone || '未提供'}
-需要的服务: ${serviceMap[contactData.service] || contactData.service}
-详细需求: 
-${contactData.message || '未提供'}
+Submission Time: ${new Date().toLocaleString('en-US')}
+Name: ${contactData.name}
+Company: ${contactData.company}
+Email: ${contactData.email}
+Phone: ${contactData.phone || 'Not provided'}
+Service Required: ${contactData.service}
+Detailed Requirements: 
+${contactData.message || 'Not provided'}
 
-这是一封自动发送的邮件，来自EVOCO网站联系表单系统
+This is an automated message from the EVOCO website contact form system.
     `;
+    
+    // 去掉HTML内容，使用纯文本格式
+    const htmlContent = textContent.replace(/\n/g, '<br>');
 
     try {
       // 发送邮件
       const info = await this.transporter.sendMail({
         from: {
-          name: 'EVOCO网站',
+          name: 'EVOCO Website',
           address: process.env.EMAIL_USER || 'noreply@evoco.hk',
         },
         to: 'info@evoco.hk',
         replyTo: contactData.email,
-        subject: `网站联系表单: ${contactData.company} - ${contactData.name}`,
+        subject: `Website Contact: ${contactData.company} - ${contactData.name}`,
         text: textContent,
         html: htmlContent,
       });
