@@ -122,9 +122,11 @@ const Footer: React.FC = () => {
         </div>
         
         <div className="border-t border-gray-700 mt-12 pt-8 text-center font-opensans">
-          <p>{language === "en" 
-            ? "© 2025 EVOCO Digital Transformation Agency. All rights reserved." 
-            : "© 2025 EVOCO 數碼轉型顧問. 版權所有."}</p>
+          <p style={{ fontWeight: 'normal' }}>
+            {language === "en" 
+              ? "© 2025 EVOCO Digital Transformation Agency. All rights reserved." 
+              : "© 2025 EVOCO 數碼轉型顧問. 版權所有."}
+          </p>
         </div>
       </div>
     </footer>
