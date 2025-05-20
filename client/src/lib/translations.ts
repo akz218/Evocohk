@@ -84,7 +84,7 @@ export const translations = {
     closed: "Closed",
     
     // Footer
-    copyright: "© 2023 EVOCO Digital Transformation Agency. All rights reserved.",
+    copyright: "© 2025 EVOCO Digital Transformation Agency. All rights reserved.",
     quickLinks: "Quick Links",
     serviceItems: "Service Items",
     contactMethods: "Contact Methods"
@@ -174,7 +174,7 @@ export const translations = {
     closed: "休息",
     
     // Footer
-    copyright: "© 2023 EVOCO 數碼轉型顧問. 版權所有.",
+    copyright: "© 2025 EVOCO 數碼轉型顧問. 版權所有.",
     quickLinks: "快速連結",
     serviceItems: "服務項目",
     contactMethods: "聯絡方式"
