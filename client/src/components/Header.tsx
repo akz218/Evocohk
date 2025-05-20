@@ -36,8 +36,10 @@ const Header: React.FC = () => {
       <div className="container mx-auto flex justify-between items-center">
         <Link href="/">
           <a className="flex items-center space-x-2">
-            <span className="text-primary font-poppins font-bold text-2xl">EVOCO</span>
-            <span className="text-primary-light font-poppins text-lg hidden sm:inline-block">
+            <div className="flex items-center">
+              <img src="/images/evoco-circuit-logo-final.svg" alt="EVOCO Logo" className="h-10" />
+            </div>
+            <span className="text-primary-light font-poppins text-lg hidden sm:inline-block ml-1">
               {t("home") === "Home" ? "Digital Transformation Agency" : "數碼轉型顧問"}
             </span>
           </a>

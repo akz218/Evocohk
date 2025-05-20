@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <!-- 电路图标部分 -->
+  <g transform="translate(0, 10) scale(0.6)">
+    <circle cx="14" cy="21" r="4" fill="#0F2C59" />
+    <circle cx="14" cy="21" r="2" fill="#3876BF" />
+    
+    <circle cx="28" cy="21" r="4" fill="#0F2C59" />
+    <circle cx="28" cy="21" r="2" fill="#3876BF" />
+    
+    <circle cx="42" cy="21" r="4" fill="#0F2C59" />
+    <circle cx="42" cy="21" r="2" fill="#3876BF" />
+    
+    <circle cx="84" cy="21" r="4" fill="#0F2C59" />
+    <circle cx="84" cy="21" r="2" fill="#3876BF" />
+    
+    <path fill="#0F2C59" d="M14 25v18L42 65V35c0-2-1-4-4-4H28c-2 0-4 1-4 3v10L14 34V25z" />
+    <path fill="#3876BF" d="M42 35v30L72 40V35c0-2-2-4-4-4H46c-2 0-4 2-4 4z" />
+    
+    <circle cx="14" cy="77" r="4" fill="#0F2C59" />
+    <circle cx="14" cy="77" r="2" fill="#3876BF" />
+    
+    <circle cx="28" cy="77" r="4" fill="#0F2C59" />
+    <circle cx="28" cy="77" r="2" fill="#3876BF" />
+    
+    <circle cx="42" cy="77" r="4" fill="#0F2C59" />
+    <circle cx="42" cy="77" r="2" fill="#3876BF" />
+    
+    <circle cx="84" cy="77" r="4" fill="#0F2C59" />
+    <circle cx="84" cy="77" r="2" fill="#3876BF" />
+  </g>
+  
+  <!-- EVOCO文字部分 -->
+  <text x="80" y="50" font-family="Poppins, sans-serif" font-weight="bold" font-size="45" fill="#0F2C59">EVOCO</text>
+</svg>
