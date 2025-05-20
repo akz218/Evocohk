@@ -38,7 +38,7 @@ const Header: React.FC = () => {
           <a className="flex items-center space-x-2">
             <span className="text-primary font-poppins font-bold text-2xl">EVOCO</span>
             <span className="text-primary-light font-poppins text-lg hidden sm:inline-block">
-              {t("home") === "Home" ? "Digital Transformation Consultancy" : "數碼轉型顧問"}
+              {t("home") === "Home" ? "Digital Transformation Agency" : "數碼轉型顧問"}
             </span>
           </a>
         </Link>

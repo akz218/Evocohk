@@ -48,7 +48,7 @@ export const translations = {
     
     // About
     aboutUs: "About Us",
-    aboutDesc1: "EVOCO Digital Transformation Consultancy consists of experienced IT professionals dedicated to helping small and medium-sized enterprises in Hong Kong meet the challenges and opportunities of the digital age.",
+    aboutDesc1: "EVOCO Digital Transformation Agency consists of experienced IT professionals dedicated to helping small and medium-sized enterprises in Hong Kong meet the challenges and opportunities of the digital age.",
     aboutDesc2: "Our team has participated in government IT projects and numerous SME IT architecture designs, with rich experience from on-site installation to cloud management.",
     aboutDesc3: "Our philosophy is to provide practical, grounded solutions, not selling unnecessary services or technologies, ensuring that every investment brings tangible value to your business.",
     yearsExperience: "18+ Years of IT Experience",
@@ -84,7 +84,7 @@ export const translations = {
     closed: "Closed",
     
     // Footer
-    copyright: "© 2023 EVOCO Digital Transformation Consultancy. All rights reserved.",
+    copyright: "© 2023 EVOCO Digital Transformation Agency. All rights reserved.",
     quickLinks: "Quick Links",
     serviceItems: "Service Items",
     contactMethods: "Contact Methods"
