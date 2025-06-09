@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://evoco.hk/sitemap.xml
+
+# Important pages for SEO
+Allow: /#services
+Allow: /#about
+Allow: /#contact
+
+# Block unnecessary paths
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /*.ts$
+Disallow: /*.tsx$
+Disallow: /dist/
+
+# Crawl-delay (optional, for being nice to servers)
+Crawl-delay: 1
