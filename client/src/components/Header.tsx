@@ -28,7 +28,8 @@ const Header: React.FC = () => {
     { href: "#home", label: t("home") },
     { href: "#services", label: t("services") },
     { href: "#about", label: t("about") },
-    { href: "#contact", label: t("contact") }
+    { href: "#contact", label: t("contact") },
+    { href: "/seo-tools", label: t("home") === "Home" ? "SEO Tools" : "SEO工具", isRoute: true }
   ];
 
   return (
@@ -44,13 +45,23 @@ const Header: React.FC = () => {
         <div className="flex items-center">
           <nav className="hidden md:flex space-x-6 font-medium">
             {navLinks.map((link) => (
-              <a 
-                key={link.href} 
-                href={link.href} 
-                className="text-primary hover:text-primary-light transition-colors"
-              >
-                {link.label}
-              </a>
+              link.isRoute ? (
+                <Link 
+                  key={link.href} 
+                  href={link.href}
+                  className="text-primary hover:text-primary-light transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a 
+                  key={link.href} 
+                  href={link.href} 
+                  className="text-primary hover:text-primary-light transition-colors"
+                >
+                  {link.label}
+                </a>
+              )
             ))}
           </nav>
           

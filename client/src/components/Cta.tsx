@@ -2,6 +2,7 @@ import React from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 const Cta: React.FC = () => {
   const { t } = useLanguage();
@@ -34,9 +35,17 @@ const Cta: React.FC = () => {
               className="bg-[#25D366] text-white hover:bg-[#128C7E] transition-colors px-8 py-3 rounded-md font-semibold text-lg inline-flex items-center justify-center"
               asChild
             >
-              <a href="https://wa.me/85212345678" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/85259873760" target="_blank" rel="noopener noreferrer">
                 <i className="ri-whatsapp-line mr-2"></i> {t("whatsappUs")}
               </a>
+            </Button>
+            <Button 
+              className="bg-blue-600 text-white hover:bg-blue-700 transition-colors px-8 py-3 rounded-md font-semibold text-lg inline-flex items-center justify-center"
+              asChild
+            >
+              <Link href="/seo-tools">
+                <i className="ri-search-line mr-2"></i> {t("home") === "Home" ? "SEO Tools" : "SEO工具"}
+              </Link>
             </Button>
           </div>
         </motion.div>
