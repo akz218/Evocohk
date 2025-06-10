@@ -10,6 +10,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // API routes prefix
   const apiPrefix = "/api";
   
+  // Serve static SEO files
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://evoco.hk/</loc>
+    <lastmod>2025-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://evoco.hk/#services</loc>
+    <lastmod>2025-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evoco.hk/#about</loc>
+    <lastmod>2025-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://evoco.hk/#contact</loc>
+    <lastmod>2025-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>`;
+    res.set('Content-Type', 'application/xml');
+    res.send(sitemap);
+  });
+
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    const robots = `User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://evoco.hk/sitemap.xml
+
+# Important pages for SEO
+Allow: /#services
+Allow: /#about
+Allow: /#contact
+
+# Block unnecessary paths
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /*.ts$
+Disallow: /*.tsx$
+Disallow: /dist/
+
+# Crawl-delay (optional)
+Crawl-delay: 1`;
+    res.set('Content-Type', 'text/plain');
+    res.send(robots);
+  });
+  
   // Contact form submission endpoint
   app.post(`${apiPrefix}/contact`, async (req: Request, res: Response) => {
     try {
