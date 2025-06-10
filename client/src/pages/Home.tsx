@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SEOHead from "@/components/SEOHead";
+import SEOToolsSection from "@/components/SEOToolsSection";
 import { useLanguage } from "@/hooks/useLanguage";
 
 const Home: React.FC = () => {
@@ -73,6 +74,7 @@ const Home: React.FC = () => {
         <Services />
         <WhyChooseUs />
         <About />
+        <SEOToolsSection />
         <Cta />
         <Contact />
       </main>

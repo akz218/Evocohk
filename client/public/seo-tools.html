@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO工具 - EVOCO數碼轉型顧問</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: #152D4A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .urgent {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-urgent {
+            background: #dc3545;
+        }
+        .btn-urgent:hover {
+            background: #c82333;
+        }
+        .grid {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .action-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        .business-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .timeline-item {
+            padding: 10px 15px;
+            border-left: 4px solid #007bff;
+            background: #e3f2fd;
+        }
+        .timeline-item.current {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        h1, h2, h3 {
+            margin-bottom: 15px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>EVOCO SEO提交工具</h1>
+            <p>解決Google搜索不到網站的問題</p>
+        </div>
+
+        <div class="alert urgent">
+            <h3>⚠️ 為什麼Google搜索不到您的網站？</h3>
+            <p><strong>1. 網站太新</strong> - Google通常需要2-4週索引新域名</p>
+            <p><strong>2. 缺少外部鏈接</strong> - 沒有其他網站指向您的網站</p>
+            <p><strong>3. 未提交到Google Search Console</strong> - 需要主動告知Google</p>
+            <p style="margin-top: 10px;"><em>這是新網站的正常現象，請按以下步驟操作加速索引。</em></p>
+        </div>
+
+        <div class="card">
+            <h2>🚨 立即執行的緊急操作</h2>
+            <div class="grid">
+                <div class="action-item">
+                    <div>
+                        <h3>Google Search Console 提交</h3>
+                        <p>最重要：驗證網站所有權並提交sitemap</p>
+                    </div>
+                    <a href="https://search.google.com/search-console/welcome" target="_blank" class="btn btn-urgent">立即提交</a>
+                </div>
+                
+                <div class="action-item">
+                    <div>
+                        <h3>Google我的商家</h3>
+                        <p>本地SEO必備，提升香港地區搜索排名</p>
+                    </div>
+                    <a href="https://www.google.com/business/" target="_blank" class="btn">創建檔案</a>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h3>檢查當前索引狀態</h3>
+                        <p>搜索"site:evoco.hk"查看是否已被索引</p>
+                    </div>
+                    <a href="https://www.google.com/search?q=site:evoco.hk" target="_blank" class="btn">立即檢查</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏢 香港商業目錄提交</h2>
+            <p>提交到本地目錄建立權威性，幫助Google發現您的網站：</p>
+            <div class="grid">
+                <div class="action-item">
+                    <div>
+                        <h3>Yellow Pages Hong Kong</h3>
+                        <p>香港最受歡迎的商業目錄</p>
+                    </div>
+                    <a href="https://www.yp.com.hk/en/add-listing" target="_blank" class="btn">提交</a>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h3>HKTDC商業目錄</h3>
+                        <p>香港貿易發展局官方目錄</p>
+                    </div>
+                    <a href="https://www.hktdc.com/en/about-hktdc/contact-us" target="_blank" class="btn">提交</a>
+                </div>
+
+                <div class="action-item">
+                    <div>
+                        <h3>Bing Webmaster Tools</h3>
+                        <p>微軟搜索引擎提交</p>
+                    </div>
+                    <a href="https://www.bing.com/webmasters/" target="_blank" class="btn">提交</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 提交用的商業信息</h2>
+            <div class="business-info">
+                <p><strong>公司名稱：</strong>EVOCO Digital Transformation Agency</p>
+                <p><strong>中文名稱：</strong>EVOCO 數碼轉型顧問</p>
+                <p><strong>網站：</strong>https://evoco.hk</p>
+                <p><strong>電郵：</strong>info@evoco.hk</p>
+                <p><strong>電話：</strong>+852 2890 5890</p>
+                <p><strong>WhatsApp：</strong>+852 5987 3760</p>
+                <p><strong>類別：</strong>IT顧問服務</p>
+                <p><strong>地址：</strong>火炭坳背灣街34-36號豐盛工業中心A座16樓15室</p>
+                <p><strong>服務描述：</strong>為香港中小企業提供專業數碼轉型及IT顧問服務，專精於網站建設、雲端基礎設施及自動化解決方案。</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📅 預期時間表</h2>
+            <div class="timeline">
+                <div class="timeline-item current">
+                    <strong>第1-2週：提交到搜索引擎</strong><br>
+                    提交Google Search Console、創建Google我的商家、提交商業目錄
+                </div>
+                <div class="timeline-item">
+                    <strong>第3-4週：Google初始索引</strong><br>
+                    開始出現在搜索結果底部，排名較低
+                </div>
+                <div class="timeline-item">
+                    <strong>第2-3個月：排名改善</strong><br>
+                    隨著權威性建立，搜索排名穩步提升
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📞 需要幫助？</h2>
+            <p>如果您在SEO提交過程中遇到問題，歡迎聯繫我們：</p>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="https://wa.me/85259873760" target="_blank" class="btn" style="background: #25D366;">
+                    WhatsApp: +852 5987 3760
+                </a>
+                <a href="mailto:info@evoco.hk" class="btn">
+                    Email: info@evoco.hk
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p>© 2025 EVOCO 數碼轉型顧問 | <a href="https://evoco.hk">返回主頁</a></p>
+        </div>
+    </div>
+
+    <script>
+        // 簡單的點擊追蹤
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' && e.target.href.includes('http')) {
+                console.log('外部鏈接點擊:', e.target.href);
+            }
+        });
+    </script>
+</body>
+</html>
