@@ -28,6 +28,44 @@ const About: React.FC = () => {
             <p className="text-lg mb-6 font-opensans">
               {t("aboutDesc2")}
             </p>
+            
+            {/* SEO Help Section */}
+            <div className="mt-8 p-6 bg-red-50 border border-red-200 rounded-lg">
+              <h3 className="text-xl font-bold text-red-800 mb-3">
+                {t("home") === "Home" ? "Google Search Issue?" : "Google搜索问题？"}
+              </h3>
+              <p className="text-red-700 mb-4">
+                {t("home") === "Home" 
+                  ? "New websites take 2-4 weeks to appear in Google. This is normal."
+                  : "新网站需要2-4周才能出现在Google中，这是正常现象。"}
+              </p>
+              <div className="space-y-2">
+                <a 
+                  href="https://search.google.com/search-console/welcome" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 mr-2 mb-2"
+                >
+                  {t("home") === "Home" ? "Submit to Google" : "提交到Google"}
+                </a>
+                <a 
+                  href="https://www.google.com/business/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mr-2 mb-2"
+                >
+                  {t("home") === "Home" ? "Google My Business" : "Google我的商家"}
+                </a>
+                <a 
+                  href="https://www.google.com/search?q=site:evoco.hk" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mb-2"
+                >
+                  {t("home") === "Home" ? "Check Status" : "检查状态"}
+                </a>
+              </div>
+            </div>
             <p className="text-lg mb-8 font-opensans">
               {t("aboutDesc3")}
             </p>
