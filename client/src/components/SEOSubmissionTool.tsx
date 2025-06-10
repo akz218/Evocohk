@@ -4,6 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, CheckCircle, Clock, AlertCircle } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
+import GoogleIndexingReport from './GoogleIndexingReport';
+import HongKongDirectorySubmission from './HongKongDirectorySubmission';
 
 const SEOSubmissionTool: React.FC = () => {
   const { language } = useLanguage();
@@ -134,6 +136,10 @@ const SEOSubmissionTool: React.FC = () => {
           }
         </p>
       </div>
+
+      <GoogleIndexingReport />
+
+      <HongKongDirectorySubmission />
 
       <div className="grid gap-4">
         {searchEngines.map((engine, index) => (
