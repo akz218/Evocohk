@@ -34,13 +34,11 @@ const Header: React.FC = () => {
   return (
     <header className={`fixed w-full bg-white bg-opacity-95 shadow-md z-50 transition-all duration-300 ${isScrolled ? 'py-2' : 'py-4'}`}>
       <div className="container mx-auto flex justify-between items-center">
-        <Link href="/">
-          <a className="flex items-center space-x-2">
-            <span className="text-primary font-poppins font-bold text-2xl">EVOCO</span>
-            <span className="text-primary-light font-poppins text-lg hidden sm:inline-block">
-              {t("home") === "Home" ? "Digital Transformation Agency" : "數碼轉型顧問"}
-            </span>
-          </a>
+        <Link href="/" className="flex items-center space-x-2">
+          <span className="text-primary font-poppins font-bold text-2xl">EVOCO</span>
+          <span className="text-primary-light font-poppins text-lg hidden sm:inline-block">
+            {t("home") === "Home" ? "Digital Transformation Agency" : "數碼轉型顧問"}
+          </span>
         </Link>
         
         <div className="flex items-center">
