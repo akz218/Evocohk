@@ -25,11 +25,11 @@ const Header: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { href: "#home", label: t("home") },
-    { href: "#services", label: t("services") },
-    { href: "#about", label: t("about") },
-    { href: "#contact", label: t("contact") },
-    { href: "/seo-tools", label: t("home") === "Home" ? "SEO Tools" : "SEO工具", isRoute: true }
+    { href: "/", label: t("home"), isRoute: true },
+    { href: "/services", label: t("services"), isRoute: true },
+    { href: "/pricing", label: t("home") === "Home" ? "Pricing" : "定價", isRoute: true },
+    { href: "/about", label: t("about"), isRoute: true },
+    { href: "#contact", label: t("contact") }
   ];
 
   return (

@@ -73,10 +73,7 @@ const Home: React.FC = () => {
         <Hero />
         <Services />
         <WhyChooseUs />
-        <About />
-        <SEOToolsSection />
         <Cta />
-        <Contact />
       </main>
       <Footer />
       <WhatsAppButton />
