@@ -29,7 +29,7 @@ const Header: React.FC = () => {
     { href: "/services", label: t("services"), isRoute: true },
     { href: "/pricing", label: t("home") === "Home" ? "Pricing" : "定價", isRoute: true },
     { href: "/about", label: t("about"), isRoute: true },
-    { href: "#contact", label: t("contact") }
+    { href: "/contact", label: t("contact"), isRoute: true }
   ];
 
   return (

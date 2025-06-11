@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 
 const Hero: React.FC = () => {
   const { t } = useLanguage();
@@ -118,9 +119,17 @@ const Hero: React.FC = () => {
               className="flex items-center justify-center bg-white text-primary hover:bg-primary-lighter hover:text-white transition-colors px-8 py-6 rounded-md font-semibold text-lg"
               asChild
             >
-              <a href="#contact">
-                <i className="ri-mail-send-line mr-2"></i> {t("getInTouch")}
-              </a>
+              <Link href="/services">
+                <i className="ri-settings-3-line mr-2"></i> {t("ourServices")}
+              </Link>
+            </Button>
+            <Button
+              className="flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 transition-colors px-8 py-6 rounded-md font-semibold text-lg"
+              asChild
+            >
+              <Link href="/pricing">
+                <i className="ri-price-tag-line mr-2"></i> {t("home") === "Home" ? "View Pricing" : "查看定價"}
+              </Link>
             </Button>
             <Button
               className="flex items-center justify-center bg-[#25D366] text-white hover:bg-[#128C7E] transition-colors px-8 py-6 rounded-md font-semibold text-lg"

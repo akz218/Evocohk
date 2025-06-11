@@ -27,9 +27,9 @@ const Cta: React.FC = () => {
               className="bg-white text-primary hover:bg-neutral-light transition-colors px-8 py-3 rounded-md font-semibold text-lg inline-flex items-center justify-center"
               asChild
             >
-              <a href="#contact">
-                <i className="ri-mail-send-line mr-2"></i> {t("getInTouch")}
-              </a>
+              <Link href="/pricing">
+                <i className="ri-price-tag-line mr-2"></i> {t("home") === "Home" ? "View Pricing" : "查看定價"}
+              </Link>
             </Button>
             <Button 
               className="bg-[#25D366] text-white hover:bg-[#128C7E] transition-colors px-8 py-3 rounded-md font-semibold text-lg inline-flex items-center justify-center"
@@ -43,8 +43,8 @@ const Cta: React.FC = () => {
               className="bg-blue-600 text-white hover:bg-blue-700 transition-colors px-8 py-3 rounded-md font-semibold text-lg inline-flex items-center justify-center"
               asChild
             >
-              <Link href="/seo-tools">
-                <i className="ri-search-line mr-2"></i> {t("home") === "Home" ? "SEO Tools" : "SEO工具"}
+              <Link href="/contact">
+                <i className="ri-mail-send-line mr-2"></i> {t("getInTouch")}
               </Link>
             </Button>
           </div>

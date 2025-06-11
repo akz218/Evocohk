@@ -18,6 +18,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
       <Route path="/seo-tools" component={SEOSubmission} />
       <Route component={NotFound} />
     </Switch>
